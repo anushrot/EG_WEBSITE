@@ -1,0 +1,72 @@
+# Bitbucket Pipelines Configuration for Vite/React Project
+image: node:18
+
+pipelines:
+  default:
+    - parallel:
+        - step:
+            name: "Build"
+            caches:
+              - node
+            script:
+              - npm ci
+              - npm run build
+        - step:
+            name: "Lint"
+            caches:
+              - node
+            script:
+              - npm ci
+              - npm run lint
+        - step:
+            name: "Security Scan"
+            script:
+              - npm audit --audit-level=high
+
+  branches:
+    develop:
+      - parallel:
+          - step:
+              name: "Build and Test"
+              caches:
+                - node
+              script:
+                - npm ci
+                - npm run build
+          - step:
+              name: "Lint"
+              caches:
+                - node
+              script:
+                - npm ci
+                - npm run lint
+      - step:
+          name: "Deployment to Staging"
+          deployment: staging
+          script:
+            - echo "Deploying to Staging Environment..."
+            # Add actual deployment commands here (e.g., to Vercel, Netlify, AWS)
+
+    main:
+      - parallel:
+          - step:
+              name: "Build and Test"
+              caches:
+                - node
+              script:
+                - npm ci
+                - npm run build
+          - step:
+              name: "Lint"
+              caches:
+                - node
+              script:
+                - npm ci
+                - npm run lint
+      - step:
+          name: "Deployment to Production"
+          deployment: production
+          trigger: "manual"
+          script:
+            - echo "Deploying to Production Environment..."
+            # Add actual deployment commands here
