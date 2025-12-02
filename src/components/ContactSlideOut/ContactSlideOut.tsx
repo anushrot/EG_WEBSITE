@@ -55,16 +55,37 @@ const ContactSlideOut: React.FC<ContactSlideOutProps> = ({ isOpen, onClose }) =>
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        // Simulate API call to backend
-        // Destination: partner@elamglobal.com
-        console.log('Sending form data to partner@elamglobal.com:', formData);
+        try {
+            // Get API URL from environment variable or use placeholder
+            const apiUrl = import.meta.env.VITE_CONTACT_API_URL || '/api/contact';
 
-        setTimeout(() => {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.message || 'Failed to send message');
+            }
+
+            // Success - show success message
             setIsSubmitted(true);
-        }, 1000);
+
+        } catch (error) {
+            console.error('Error submitting form:', error);
+
+            // Show user-friendly error message
+            alert(
+                'Failed to send your message. Please try again or contact us directly at partner@elamglobal.com'
+            );
+        }
     };
 
     return (
