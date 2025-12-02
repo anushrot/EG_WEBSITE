@@ -1,5 +1,6 @@
 
 import { Link } from 'react-router-dom';
+import { Grid, Column } from '@carbon/react';
 import './Footer.scss';
 
 interface FooterProps {
