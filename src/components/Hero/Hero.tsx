@@ -1,4 +1,6 @@
 
+import { Grid, Column } from '@carbon/react';
+import { ArrowDown } from '@carbon/icons-react';
 import './Hero.scss';
 
 const Hero = () => {
@@ -6,7 +8,7 @@ const Hero = () => {
         <div className="hero-section">
             {/* Video Background */}
             <video autoPlay loop muted playsInline className="hero-video">
-                <source src="/assets/hero_video.mp4" type="video/mp4" />
+                <source src="/assets/AdobeStock_208192454.mov" type="video/mp4" />
             </video>
 
             {/* Overlay */}
