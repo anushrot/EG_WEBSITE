@@ -16,7 +16,7 @@ import './Risk.scss';
 const Risk = () => {
     const [openCapability, setOpenCapability] = useState(null);
 
-    const toggleCapability = (index) => {
+    const toggleCapability = (index: number) => {
         setOpenCapability(openCapability === index ? null : index);
     };
 
@@ -123,7 +123,7 @@ const Risk = () => {
         }
     ];
 
-    const whoItsFor = [
+    const _whoItsFor = [
         "Boutique and mid-market asset managers",
         "Family offices and multi-family offices",
         "Treasury / investment teams inside corporates",

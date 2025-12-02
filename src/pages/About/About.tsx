@@ -10,7 +10,6 @@ import {
     User,
     Connect
 } from '@carbon/pictograms-react';
-import { ArrowDown } from '@carbon/icons-react';
 import './About.scss';
 
 const BrandElamGlobal = () => (

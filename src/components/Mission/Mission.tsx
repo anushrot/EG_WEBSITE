@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Grid, Column } from '@carbon/react';
+
 import './Mission.scss';
 
 const Mission = () => {
-    const [hoveredIndex, setHoveredIndex] = useState(null);
+    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
     const items = [
         {

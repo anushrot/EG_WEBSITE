@@ -6,7 +6,7 @@ import Building from '@carbon/pictograms-react/es/building';
 import './RiskCityscape.scss';
 
 const RiskCityscape = () => {
-    const [activeCase, setActiveCase] = useState(null); // No case active by default
+    const [activeCase, setActiveCase] = useState<number | null>(null); // No case active by default
 
     const useCases = [
         {
