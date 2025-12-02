@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Add, Subtract, ArrowRight } from '@carbon/icons-react';
 import './ProductPacks.scss';

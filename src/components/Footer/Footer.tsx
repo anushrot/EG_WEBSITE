@@ -1,10 +1,13 @@
-import React from 'react';
+
 import { Link } from 'react-router-dom';
 import { Grid, Column } from '@carbon/react';
-import { LogoLinkedin, LogoInstagram } from '@carbon/icons-react';
 import './Footer.scss';
 
-const Footer = ({ darkMode = false }) => {
+interface FooterProps {
+    darkMode?: boolean;
+}
+
+const Footer: React.FC<FooterProps> = ({ darkMode = false }) => {
     const currentYear = new Date().getFullYear();
 
     return (

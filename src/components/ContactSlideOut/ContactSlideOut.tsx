@@ -1,12 +1,27 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { TextInput, Button, Select, SelectItem } from '@carbon/react';
 import { Close } from '@carbon/icons-react';
 import './ContactSlideOut.scss';
 
-const ContactSlideOut = ({ isOpen, onClose }) => {
+interface ContactSlideOutProps {
+    isOpen: boolean;
+    onClose: () => void;
+}
+
+interface FormData {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    jobTitle: string;
+    company: string;
+    country: string;
+    message?: string;
+}
+
+const ContactSlideOut: React.FC<ContactSlideOutProps> = ({ isOpen, onClose }) => {
     const [isSubmitted, setIsSubmitted] = useState(false);
-    const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState<FormData>({
         firstName: '',
         lastName: '',
         email: '',
@@ -35,12 +50,12 @@ const ContactSlideOut = ({ isOpen, onClose }) => {
         }
     }, [isOpen]);
 
-    const handleChange = (e) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         // Simulate API call to backend

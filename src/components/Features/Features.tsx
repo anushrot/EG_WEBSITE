@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Grid, Column, Tile } from '@carbon/react';
 import { ChartLineData, CloudMonitoring, Locked } from '@carbon/react/icons';
 import './Features.scss';

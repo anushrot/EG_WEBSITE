@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Grid, Column } from '@carbon/react';
 import { ArrowDown } from '@carbon/icons-react';
 import './ProductHero.scss';

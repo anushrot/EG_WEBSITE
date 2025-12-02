@@ -1,9 +1,13 @@
-import React from 'react';
+
 import { Link } from 'react-router-dom';
-import { ArrowRight } from '@carbon/icons-react';
+
 import './Contact.scss';
 
-const Contact = ({ setIsContactOpen }) => {
+interface ContactProps {
+    setIsContactOpen: (isOpen: boolean) => void;
+}
+
+const Contact: React.FC<ContactProps> = ({ setIsContactOpen }) => {
     return (
         <div className="contact-page">
             {/* Hero Section */}

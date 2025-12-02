@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '@carbon/icons-react';
 import './Solutions.scss';

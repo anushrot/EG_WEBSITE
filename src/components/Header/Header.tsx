@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, Menu, Close } from '@carbon/icons-react';
 import ContactSlideOut from '../ContactSlideOut/ContactSlideOut';
@@ -6,7 +6,12 @@ import NavigationMenu from '../NavigationMenu/NavigationMenu';
 import SearchOverlay from '../SearchOverlay/SearchOverlay';
 import './Header.scss';
 
-const EGHeader = ({ isContactOpen, setIsContactOpen }) => {
+interface HeaderProps {
+    isContactOpen: boolean;
+    setIsContactOpen: (isOpen: boolean) => void;
+}
+
+const EGHeader: React.FC<HeaderProps> = ({ isContactOpen, setIsContactOpen }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const location = useLocation();

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Banking from '@carbon/pictograms-react/es/banking';
 import PartnerRelationship from '@carbon/pictograms-react/es/partner--relationship';
 import Factory from '@carbon/pictograms-react/es/factory';

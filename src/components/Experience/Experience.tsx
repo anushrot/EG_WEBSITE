@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Grid, Column } from '@carbon/react';
 import { Rocket, ChartLine, User, Cube, Laptop, Security } from '@carbon/icons-react';
 import './Experience.scss';

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LogoInstagram, TextLongParagraph } from '@carbon/icons-react';
 import { SupplyChainOptimization_01, FoundationModel, Path } from '@carbon/pictograms-react';

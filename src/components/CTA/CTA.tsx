@@ -1,9 +1,13 @@
-import React from 'react';
+
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass } from '@carbon/icons-react';
 import './CTA.scss';
 
-const CTA = ({ setIsContactOpen }) => {
+interface CTAProps {
+    setIsContactOpen: (isOpen: boolean) => void;
+}
+
+const CTA: React.FC<CTAProps> = ({ setIsContactOpen }) => {
     return (
         <div className="cta-section">
             <div className="cta-wrapper">

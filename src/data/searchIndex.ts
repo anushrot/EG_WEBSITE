@@ -1,4 +1,11 @@
-export const searchIndex = [
+export interface SearchItem {
+    title: string;
+    description: string;
+    link: string;
+    category: string;
+}
+
+export const searchIndex: SearchItem[] = [
     {
         title: 'Home',
         description: 'ELAM GLOBAL - Advanced Analytics for Investment Management',

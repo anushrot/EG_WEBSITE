@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Close, Search } from '@carbon/icons-react';
 import { Link } from 'react-router-dom';
 import './SearchOverlay.scss';
 
-import { searchIndex } from '../../data/searchIndex';
+import { searchIndex, SearchItem } from '../../data/searchIndex';
 
-const SearchOverlay = ({ isOpen, onClose }) => {
+interface SearchOverlayProps {
+    isOpen: boolean;
+    onClose: () => void;
+}
+
+const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose }) => {
     const [searchQuery, setSearchQuery] = useState('');
-    const [searchResults, setSearchResults] = useState([]);
+    const [searchResults, setSearchResults] = useState<SearchItem[]>([]);
 
     const popularSearches = [
         { label: 'D.A.G.R.', link: '/product' },
@@ -17,7 +22,7 @@ const SearchOverlay = ({ isOpen, onClose }) => {
         { label: 'Investor Relations', link: '/investor-relations' }
     ];
 
-    const handleSearchChange = (e) => {
+    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const query = e.target.value;
         setSearchQuery(query);
 
@@ -33,7 +38,7 @@ const SearchOverlay = ({ isOpen, onClose }) => {
         setSearchResults(results);
     };
 
-    const handleFormSubmit = (e) => {
+    const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
     };
 

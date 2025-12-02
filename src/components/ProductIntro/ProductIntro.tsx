@@ -1,8 +1,12 @@
-import React from 'react';
+
 import { ArrowDown } from '@carbon/icons-react';
 import './ProductIntro.scss';
 
-const ProductIntro = ({ setIsContactOpen }) => {
+interface ProductIntroProps {
+    setIsContactOpen: (isOpen: boolean) => void;
+}
+
+const ProductIntro: React.FC<ProductIntroProps> = ({ setIsContactOpen }) => {
     return (
         <div className="product-intro">
             <div className="intro-header">

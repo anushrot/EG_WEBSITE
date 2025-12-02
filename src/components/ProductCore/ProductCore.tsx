@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { ArrowRight } from '@carbon/icons-react';
 import './ProductCore.scss';
 

@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { LineChart, SimpleBarChart } from '@carbon/charts-react';
 import { DataTable, Table, TableHead, TableRow, TableHeader, TableBody, TableCell, TableContainer, TableToolbar, TableToolbarContent, TableToolbarSearch } from '@carbon/react';
 import '@carbon/charts/styles.css';

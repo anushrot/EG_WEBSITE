@@ -1,9 +1,14 @@
-import React from 'react';
+
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '@carbon/icons-react';
 import './NavigationMenu.scss';
 
-const NavigationMenu = ({ isOpen, onClose }) => {
+interface NavigationMenuProps {
+    isOpen: boolean;
+    onClose: () => void;
+}
+
+const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
     return (
         <div className={`navigation-menu ${isOpen ? 'open' : ''}`}>
             <div className="navigation-menu-content">
