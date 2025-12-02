@@ -93,7 +93,7 @@ amplify update function
 # Add: SES_FROM_EMAIL = noreply@elamglobal.com
 ```
 
-## Step 6: Update Frontend
+## Step 6: Update Environment Variable
 
 After deployment, Amplify will provide an API endpoint URL like:
 
@@ -101,13 +101,34 @@ After deployment, Amplify will provide an API endpoint URL like:
 https://abc123.execute-api.us-east-1.amazonaws.com/prod/contact
 ```
 
-Add this to your `.env.local`:
+**IMPORTANT: Update your `.env.local` file:**
 
-```
-VITE_CONTACT_API_URL=https://your-api-id.execute-api.region.amazonaws.com/prod/contact
+1. Open `.env.local` in your project root
+2. Replace the placeholder URL with your actual API Gateway endpoint:
+
+```env
+# Contact Form API Endpoint
+# Replace with your actual API Gateway URL from Amplify
+VITE_CONTACT_API_URL=https://YOUR-ACTUAL-API-ID.execute-api.YOUR-REGION.amazonaws.com/prod/contact
 ```
 
-## Testing
+**Example:**
+
+```env
+VITE_CONTACT_API_URL=https://abc123xyz.execute-api.us-east-1.amazonaws.com/prod/contact
+```
+
+3. Save the file
+4. Restart your dev server if running locally: `npm run dev`
+
+**For Production Deployment:**
+
+- Set this as an environment variable in your Amplify Console:
+  - Go to: Amplify Console → App Settings → Environment variables
+  - Add: `VITE_CONTACT_API_URL` = your API Gateway URL
+  - This ensures the production build uses the correct endpoint
+
+## Step 7: Testing
 
 ### Test with curl
 
