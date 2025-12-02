@@ -1,4 +1,5 @@
 
+import { ArrowDown } from '@carbon/icons-react';
 import './ProductIntro.scss';
 
 interface ProductIntroProps {
