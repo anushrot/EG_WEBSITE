@@ -15,7 +15,9 @@
         "@carbon/icons-react": "^11.70.0",
         "@carbon/pictograms-react": "^11.90.0",
         "@carbon/react": "^1.70.0",
+        "cors": "^2.8.5",
         "d3": "^7.9.0",
+        "express": "^5.2.1",
         "mapbox-gl": "^3.16.0",
         "react": "^18.3.1",
         "react-dom": "^18.3.1",
@@ -23,14 +25,18 @@
         "sass": "^1.77.0"
     },
     "devDependencies": {
-        "@types/react": "^18.3.3",
-        "@types/react-dom": "^18.3.0",
+        "@types/d3": "^7.4.3",
+        "@types/mapbox-gl": "^3.4.1",
+        "@types/node": "^24.10.1",
+        "@types/react": "^18.3.27",
+        "@types/react-dom": "^18.3.7",
         "@vitejs/plugin-react": "^4.3.1",
         "eslint": "^9.9.0",
         "eslint-plugin-react": "^7.35.0",
         "eslint-plugin-react-hooks": "^5.1.0-rc.0",
         "eslint-plugin-react-refresh": "^0.4.9",
         "globals": "^15.9.0",
+        "typescript": "^5.9.3",
         "vite": "^5.4.1"
     }
 }
