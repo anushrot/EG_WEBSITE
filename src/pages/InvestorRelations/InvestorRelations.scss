@@ -1,0 +1,318 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+.investor-relations-page {
+    padding-top: 8rem;
+    min-height: 100vh;
+    background-color: #ffffff;
+
+    .ir-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+
+        @include breakpoint-down(md) {
+            padding: 2rem 1rem;
+            gap: 1rem;
+        }
+    }
+
+    .ir-box {
+        position: relative;
+        overflow: hidden;
+        padding: 4rem;
+        border: 1px solid #e0e0e0;
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: #161616;
+        display: block;
+
+        @include breakpoint-down(md) {
+            padding: 2rem;
+        }
+
+        &:hover {
+            border-color: #72A4D2;
+            box-shadow: 0 4px 12px rgba(114, 164, 210, 0.15);
+
+            .box-pictogram {
+                opacity: 0.15;
+            }
+        }
+
+        .box-pictogram {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            opacity: 0.05;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            fill: #f4f4f4;
+
+            @include breakpoint-down(md) {
+                width: 80%;
+                height: 80%;
+            }
+        }
+
+        .box-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .box-date {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: #525252;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .box-title {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: #161616;
+            margin: 0 0 2rem 0;
+            line-height: 1.2;
+
+            @include breakpoint-down(md) {
+                font-size: 2rem;
+            }
+        }
+
+        .box-link {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            color: #161616;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            letter-spacing: 0.05em;
+
+            &:hover {
+                color: #72A4D2;
+            }
+        }
+
+        .contact-info {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+            color: #f4f4f4;
+            margin-top: 1rem;
+            animation: fadeIn 0.3s ease;
+
+            a {
+                color: #f4f4f4;
+                text-decoration: none;
+                transition: opacity 0.3s ease;
+
+                &:hover {
+                    opacity: 0.7;
+                }
+            }
+        }
+
+        .box-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .box-icon {
+                fill: #161616;
+                transition: fill 0.3s ease;
+            }
+        }
+
+        &:hover .box-icon {
+            fill: #72A4D2;
+        }
+    }
+
+    // Top box - Dark theme
+    .ir-box-top {
+        min-height: 400px;
+        background-color: #212121;
+        border-color: #212121;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        @include breakpoint-down(md) {
+            min-height: 300px;
+        }
+
+        .box-content {
+            text-align: center;
+        }
+
+        .box-date {
+            color: #a8a8a8;
+        }
+
+        .box-title {
+            color: #ffffff;
+            font-size: 4.5rem;
+            font-weight: 400;
+
+            @include breakpoint-down(md) {
+                font-size: 2.5rem;
+            }
+        }
+
+        .box-link {
+            color: #ffffff;
+
+            &:hover {
+                color: #72A4D2;
+            }
+        }
+
+        .contact-info {
+            color: #a8a8a8;
+
+            a {
+                color: #72A4D2;
+            }
+        }
+
+        // Make pictogram cover full height of box
+        .box-pictogram {
+            width: auto;
+            height: 100%;
+            opacity: 0.08;
+
+            @include breakpoint-down(md) {
+                height: 100%;
+            }
+        }
+
+        &:hover .box-pictogram {
+            opacity: 0.15;
+        }
+    }
+
+    .ir-bottom-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+
+        @include breakpoint-down(md) {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .ir-box {
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            padding-top: 2rem; // Reduced from 4rem to make title closer to top
+
+            @include breakpoint-down(md) {
+                min-height: 300px;
+                padding-top: 1.5rem;
+            }
+
+            .box-content {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                justify-content: space-between; // Space between title and footer
+            }
+
+            .box-title {
+                margin: 0; // Remove all margins
+                padding-bottom: 1rem; // Add some breathing room below
+            }
+
+            .box-footer {
+                margin-top: 0; // Remove auto margin, using justify-content instead
+            }
+        }
+
+        // Instagram box - Light gray
+        .ir-box-instagram {
+            background-color: #f4f4f4;
+            border-color: #f4f4f4;
+
+            .box-pictogram {
+                width: 40%;
+                height: 40%;
+                opacity: 1;
+                fill: #212121;
+            }
+
+            &:hover .box-pictogram {
+                opacity: 1;
+            }
+        }
+
+        // Newsroom box - Dark theme
+        .ir-box-newsroom {
+            background-color: #1a1a1a;
+            border-color: #1a1a1a;
+
+            .box-title {
+                color: #ffffff;
+            }
+
+            .box-link {
+                color: #ffffff;
+
+                &:hover {
+                    color: #72A4D2;
+                }
+            }
+
+            .box-icon {
+                fill: #ffffff;
+            }
+
+            &:hover .box-icon {
+                fill: #72A4D2;
+            }
+
+            // Path pictogram - smaller, #f4f4f4, fully visible
+            .box-pictogram {
+                width: 40%;
+                height: 40%;
+                opacity: 1;
+                fill: #f4f4f4;
+
+                @include breakpoint-down(md) {
+                    width: 50%;
+                    height: 50%;
+                }
+            }
+
+            &:hover .box-pictogram {
+                opacity: 1;
+            }
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,166 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+.solutions-page {
+    min-height: 100vh;
+    background-color: #212121;
+    color: #ffffff;
+    padding: 8rem 2rem 6rem 2rem;
+
+    @include breakpoint-down(md) {
+        padding: 6rem 1rem 4rem 1rem;
+    }
+
+    .solutions-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    // Header Section - 3 column grid
+    .solutions-header {
+        display: grid;
+        grid-template-columns: 1fr 2fr 2fr;
+        gap: 4rem;
+        margin-bottom: 6rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #393939;
+
+        @include breakpoint-down(lg) {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .page-title {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 6rem;
+            font-weight: 500;
+            line-height: 1;
+            color: #ffffff;
+            margin: 0;
+
+            @include breakpoint-down(md) {
+                font-size: 3.5rem;
+            }
+        }
+
+        .header-spacer {
+
+            // Empty middle column
+            @include breakpoint-down(lg) {
+                display: none;
+            }
+        }
+
+        .page-description {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: #c6c6c6;
+            margin: 0;
+
+            .brand-dagr {
+                font-weight: 500;
+                color: #ffffff;
+            }
+        }
+    }
+
+    // Solutions List - 3 column grid
+    .solutions-list {
+        display: flex;
+        flex-direction: column;
+
+        .solution-item {
+            display: grid;
+            grid-template-columns: 2fr 2fr auto;
+            gap: 4rem;
+            padding: 3rem 0;
+            border-bottom: 1px solid #393939;
+
+            @include breakpoint-down(lg) {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            &:hover {
+                .solution-arrow {
+                    color: #72A4C2;
+                }
+
+                .solution-title {
+                    color: #72A4C2;
+                }
+            }
+
+            .solution-title-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+
+                .solution-arrow {
+                    color: #ffffff;
+                    transition: color 0.2s ease;
+                    flex-shrink: 0;
+                }
+
+                .solution-title {
+                    font-family: 'IBM Plex Sans', sans-serif;
+                    font-size: 1.5rem;
+                    font-weight: 500;
+                    color: #ffffff;
+                    margin: 0;
+                    transition: color 0.2s ease;
+
+                    @include breakpoint-down(md) {
+                        font-size: 1.25rem;
+                    }
+                }
+            }
+
+            .solution-description {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 1rem;
+                font-weight: 300;
+                line-height: 1.6;
+                color: #c6c6c6;
+                margin: 0;
+            }
+
+            .solution-action {
+                display: flex;
+                align-items: flex-start;
+                justify-content: flex-end;
+
+                @include breakpoint-down(lg) {
+                    justify-content: flex-start;
+                }
+
+                .learn-more {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-family: 'IBM Plex Sans', sans-serif;
+                    font-size: 0.875rem;
+                    font-weight: 300;
+                    color: #ffffff;
+                    text-decoration: none;
+                    transition: color 0.2s ease;
+                    white-space: nowrap;
+
+                    &:hover {
+                        color: #72A4C2;
+                    }
+                }
+
+                .coming-soon {
+                    font-family: 'IBM Plex Sans', sans-serif;
+                    font-size: 0.875rem;
+                    font-weight: 300;
+                    color: #6f6f6f;
+                    white-space: nowrap;
+                }
+            }
+        }
+    }
+}

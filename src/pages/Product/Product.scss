@@ -1,0 +1,9 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+.product-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #ffffff;
+    overflow-x: hidden; // Prevent horizontal scroll from full-width sections
+}

@@ -1,0 +1,208 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+@use '../../styles/theme' as *;
+
+.product-core {
+    background-color: #ffffff; // Light gray background matching ProductIntro
+    padding: 6rem 2rem;
+
+    @include breakpoint-down(md) {
+        padding: 4rem 1rem;
+    }
+
+    .core-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 40% 60%;
+        gap: 4rem;
+
+        @include breakpoint-down(md) {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+    }
+
+    .core-table {
+        background-color: #72A4C2; // EG Blue
+        display: flex;
+        flex-direction: column;
+        color: #ffffff;
+
+        .table-top-row {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            gap: 0.5rem;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.75rem;
+
+            .brand-elam {
+                font-weight: 600;
+                letter-spacing: 0.25em; // Increased spacing
+            }
+
+            .brand-global {
+                font-weight: 300;
+                letter-spacing: 0.25em; // Increased spacing
+            }
+
+            .brand-dagr {
+                font-weight: 600;
+                letter-spacing: 0.05em;
+            }
+
+            @include breakpoint-down(md) {
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        .table-content-row {
+            display: grid;
+            grid-template-columns: 35% 65%;
+
+            @include breakpoint-down(md) {
+                grid-template-columns: 30% 70%;
+            }
+
+            .table-left-column {
+                // border-right: 1px solid rgba(255, 255, 255, 0.25); // Removed vertical border
+                padding: 3rem 2rem;
+                display: flex;
+                align-items: flex-start;
+
+                @include breakpoint-down(md) {
+                    padding: 2rem 1.5rem;
+                }
+
+                .core-header {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.5rem;
+
+                    .core-title-group {
+                        .core-title {
+                            font-family: 'IBM Plex Sans', sans-serif;
+                            font-size: 1.75rem;
+                            font-weight: 400;
+                            letter-spacing: 0.01em;
+                            display: block;
+
+                            @include breakpoint-down(md) {
+                                font-size: 1.5rem;
+                            }
+                        }
+                    }
+
+                    .core-subtitle-group {
+                        display: flex;
+                        align-items: center;
+                        gap: 0.75rem;
+
+                        .core-subtitle {
+                            font-family: 'IBM Plex Sans', sans-serif;
+                            font-size: 1.75rem;
+                            font-weight: 300;
+                            letter-spacing: 0.01em;
+
+                            @include breakpoint-down(md) {
+                                font-size: 1.5rem;
+                            }
+                        }
+
+                        .core-arrow {
+                            opacity: 0.7;
+                        }
+                    }
+                }
+            }
+
+            .table-right-column {
+                padding: 3rem 2.5rem;
+
+                @include breakpoint-down(md) {
+                    padding: 2rem 1.5rem;
+                }
+
+                .role-row {
+                    padding: 2rem 0;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+                    &:first-child {
+                        padding-top: 0;
+                    }
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    .role-category {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 0.75rem;
+                        font-weight: 600;
+                        letter-spacing: 0.12em;
+                        text-transform: uppercase;
+                        opacity: 0.85;
+                        margin-bottom: 0.75rem;
+                    }
+
+                    .role-name {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 2rem;
+                        font-weight: 400;
+                        letter-spacing: 0.01em;
+
+                        @include breakpoint-down(md) {
+                            font-size: 1.5rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .core-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 2rem 0;
+
+        @include breakpoint-down(md) {
+            padding: 0;
+        }
+
+        .core-content-title {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            color: #212121;
+            margin: 0 0 2rem 0;
+
+            @include breakpoint-down(lg) {
+                font-size: 2rem;
+            }
+
+            @include breakpoint-down(md) {
+                font-size: 1.75rem;
+            }
+        }
+
+        .core-content-description {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #525252;
+            margin: 0;
+
+            @include breakpoint-down(md) {
+                font-size: 1rem;
+            }
+
+            .core-brand-dagr {
+                font-weight: 600;
+            }
+        }
+    }
+}

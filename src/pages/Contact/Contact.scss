@@ -1,0 +1,249 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+@use '../../styles/theme' as *;
+
+.contact-page {
+    background-color: #ffffff; // White background
+    color: #161616; // Dark text
+
+    // Hero Section
+    .contact-hero {
+        padding: 8rem 2rem 4rem 2rem;
+        background-color: #ffffff;
+
+        @include breakpoint-down(md) {
+            padding: 6rem 1rem 3rem 1rem;
+        }
+
+        .hero-content {
+            max-width: 1400px; // Match header width
+            margin: 0 auto;
+
+            .contact-title {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 6rem;
+                font-weight: 500;
+                line-height: 1;
+                color: #212121; // Dark text
+                margin: 0;
+
+                @include breakpoint-down(lg) {
+                    font-size: 4.5rem;
+                }
+
+                @include breakpoint-down(md) {
+                    font-size: 3.5rem;
+                }
+
+                @include breakpoint-down(sm) {
+                    font-size: 2.5rem;
+                }
+            }
+        }
+    }
+
+    // Map Section
+    .contact-map-section {
+        width: 100%;
+        padding: 0 2rem;
+        margin-bottom: 4rem; // Space before contact info
+
+        @include breakpoint-down(md) {
+            padding: 0 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .map-image {
+            max-width: 1400px; // Match header width
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            object-fit: cover;
+        }
+    }
+
+    // Ways to Reach Us Section
+    .ways-to-reach-section {
+        padding: 6rem 2rem;
+
+        @include breakpoint-down(md) {
+            padding: 4rem 1rem;
+        }
+
+        .ways-container {
+            max-width: 1400px; // Match header width
+            margin: 0 auto;
+            border-top: 1px solid #c6c6c6;
+            padding: 4rem 0 1rem 0; // Less bottom padding
+
+            @include breakpoint-down(md) {
+                padding: 3rem 0 1.5rem 0;
+            }
+
+            .ways-title {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 3.5rem;
+                font-weight: 300;
+                color: #212121;
+                margin: 0 0 4rem 0;
+
+                @include breakpoint-down(md) {
+                    font-size: 1.5rem;
+                    margin-bottom: 3rem;
+                }
+            }
+
+            .ways-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4rem 6rem;
+
+                @include breakpoint-down(md) {
+                    grid-template-columns: 1fr;
+                    gap: 3rem;
+                }
+
+                .way-item {
+                    h3 {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 2rem;
+                        font-weight: 400;
+                        color: #212121;
+                        margin: 0 0 3rem 0;
+                    }
+
+                    .way-link {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 1rem;
+                        font-weight: 300;
+                        color: #525252;
+                        text-decoration: none;
+                        background: none;
+                        border: none;
+                        border-bottom: 1px solid #c6c6c6;
+                        padding: 0 0 0.5rem 0;
+                        width: 100%;
+                        text-align: left;
+                        cursor: pointer;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        transition: all 0.2s ease;
+
+                        .arrow {
+                            color: #525252;
+                            transition: transform 0.2s ease;
+                        }
+
+                        &:hover {
+                            color: #212121;
+                            border-bottom-color: #212121;
+
+                            .arrow {
+                                transform: translateX(4px);
+                                color: #212121;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Office Locations Section
+    .office-locations-section {
+        padding: 0 2rem 4rem 2rem;
+        background-color: #ffffff;
+
+        @include breakpoint-down(md) {
+            padding: 0 1rem 3rem 1rem;
+        }
+
+        .locations-container {
+            max-width: 1400px; // Match header width
+            margin: 0 auto;
+            border-top: 1px solid #c6c6c6;
+            border-bottom: 1px solid #c6c6c6;
+            padding-top: 4rem;
+
+            @include breakpoint-down(md) {
+                padding-top: 3rem;
+            }
+
+            .locations-title {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 3.5rem;
+                font-weight: 300;
+                color: #212121;
+                margin: 0 0 3rem 0;
+
+                @include breakpoint-down(md) {
+                    font-size: 2rem;
+                    margin-bottom: 2rem;
+                }
+            }
+
+            .region {
+                display: flex;
+                gap: 20rem; // Increased from 6rem
+                margin-bottom: 2rem;
+
+                @include breakpoint-down(md) {
+                    flex-direction: column;
+                    gap: 2rem;
+                }
+
+                .region-name {
+                    font-family: 'IBM Plex Sans', sans-serif;
+                    font-size: 1.5rem;
+                    font-weight: 400;
+                    color: #212121;
+                    margin: 0;
+                    min-width: 250px; // Increased from 200px
+                    flex-shrink: 0;
+
+                    @include breakpoint-down(md) {
+                        font-size: 1.125rem;
+                    }
+                }
+
+                .offices-grid {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 4rem 6rem;
+                    flex: 1;
+
+                    @include breakpoint-down(lg) {
+                        gap: 3rem 4rem;
+                    }
+
+                    @include breakpoint-down(md) {
+                        gap: 2rem;
+                    }
+
+                    .office-item {
+                        .country-label {
+                            font-family: 'IBM Plex Sans', sans-serif;
+                            font-size: 0.65rem;
+                            font-weight: 400;
+                            text-transform: uppercase;
+                            letter-spacing: 0.1em;
+                            color: #8d8d8d;
+                            margin: 0 0 0.25rem 0;
+                        }
+
+                        .city-name {
+                            font-family: 'IBM Plex Sans', sans-serif;
+                            font-size: 1.125rem;
+                            font-weight: 300;
+                            color: #212121;
+                            margin: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,311 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+.navigation-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1E1E1E;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    overflow-y: auto;
+
+    &.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .navigation-menu-content {
+        padding: 8rem 4rem 4rem 4rem; // Increased top padding from 6rem to 8rem
+        display: grid;
+        grid-template-columns: 30% 40% 30%;
+        gap: 4rem;
+        max-width: 1400px;
+        margin: 0 auto;
+
+        @include breakpoint-down(lg) {
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        @include breakpoint-down(md) {
+            padding: 6rem 2rem 2rem 2rem;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+    }
+
+    // Horizontal bar above sections
+    .section-divider {
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        margin-bottom: 1.5rem;
+        width: 100%;
+    }
+
+    // Section header with title and link
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+
+        .nav-section-title {
+            margin-bottom: 0;
+        }
+
+        .section-link {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: #B0B0B0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: color 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+
+            svg {
+                fill: #B0B0B0;
+                transition: fill 0.2s ease;
+            }
+
+            &:hover {
+                color: #72A4C2;
+
+                svg {
+                    fill: #72A4C2;
+                }
+            }
+        }
+    }
+
+    // Section Titles (small, uppercase, gray)
+    .nav-section-title {
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #8D8D8D;
+        margin-bottom: 1.5rem;
+    }
+
+    // Content sections spacing
+    .content-section {
+        margin-bottom: 3rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    // Left Column: Main Navigation
+    .nav-column-left {
+        .main-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                margin-bottom: 0.75rem; // Reduced from 1.5rem
+
+                a {
+                    font-family: 'IBM Plex Sans', sans-serif;
+                    font-size: 2rem;
+                    font-weight: 300;
+                    color: #ffffff;
+                    text-decoration: none;
+                    transition: color 0.2s ease;
+
+                    &:hover {
+                        color: #72A4C2;
+                    }
+
+                    .dagr-text {
+                        font-weight: 500;
+                        letter-spacing: 0.05em;
+                    }
+
+                    .brand-elam {
+                        font-weight: 600;
+                        letter-spacing: 0.1em;
+                    }
+
+                    .brand-global {
+                        font-weight: 300;
+                        letter-spacing: 0.1em;
+                    }
+                }
+
+                // RISK item with corner arrow
+                &.risk-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    margin-left: 1rem;
+
+                    .arrow-icon {
+                        color: #8D8D8D;
+                    }
+
+                    .risk-text {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 2rem;
+                        font-weight: 300;
+                        color: #ffffff;
+                        letter-spacing: 0.05em;
+                    }
+                }
+            }
+        }
+    }
+
+    // Middle Column: Resources & Use Cases
+    .nav-column-middle {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+
+        .content-section:first-child {
+            min-height: 16rem; // Align Use Cases with Quick Links
+        }
+
+        .content-section {
+            .resources-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+
+                @include breakpoint-down(md) {
+                    grid-template-columns: 1fr;
+                }
+
+                .resource-item {
+                    a {
+                        text-decoration: none;
+                        display: block;
+
+                        h4 {
+                            font-family: 'IBM Plex Sans', sans-serif;
+                            font-size: 1.125rem;
+                            font-weight: 400;
+                            line-height: 1.5;
+                            color: #ffffff;
+                            margin: 0;
+                            transition: color 0.2s ease;
+                        }
+
+                        &:hover h4 {
+                            color: #72A4C2;
+                        }
+                    }
+                }
+            }
+
+            .use-cases-list {
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem; // Reduced spacing
+
+                .use-case-link {
+                    font-family: 'IBM Plex Sans', sans-serif;
+                    font-size: 1.25rem;
+                    font-weight: 300;
+                    color: #ffffff;
+                    text-decoration: none;
+                    transition: color 0.2s ease;
+
+                    &:hover {
+                        color: #72A4C2;
+                    }
+                }
+            }
+
+            .coming-soon-text {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 1rem;
+                font-weight: 300;
+                color: #8D8D8D;
+                margin: 0;
+            }
+        }
+    }
+
+    // Right Column: Solutions & Quick Links
+    .nav-column-right {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+
+        .content-section:first-child {
+            min-height: 16rem; // Align Quick Links with Use Cases
+        }
+
+        .content-section {
+            .solutions-content {
+                .solution-title-link {
+                    text-decoration: none;
+                    display: block;
+                    transition: opacity 0.2s ease;
+
+                    &:hover {
+                        opacity: 0.8;
+                    }
+                }
+
+                .solution-title {
+                    font-family: 'IBM Plex Sans', sans-serif;
+                    font-size: 1.5rem;
+                    font-weight: 500;
+                    letter-spacing: 0.05em;
+                    color: #ffffff;
+                    margin: 0 0 1rem 0;
+                    transition: color 0.2s ease;
+                }
+
+                .solution-title-link:hover .solution-title {
+                    color: #72A4C2;
+                }
+
+                .solution-description {
+                    font-family: 'IBM Plex Sans', sans-serif;
+                    font-size: 1rem;
+                    font-weight: 300;
+                    line-height: 1.6;
+                    color: #B0B0B0;
+                    margin: 0;
+                }
+            }
+
+            .quick-links-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    margin-bottom: 0.75rem; // Reduced spacing
+
+                    a {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 1rem;
+                        font-weight: 300;
+                        color: #ffffff;
+                        text-decoration: none;
+                        transition: color 0.2s ease;
+
+                        &:hover {
+                            color: #72A4C2;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

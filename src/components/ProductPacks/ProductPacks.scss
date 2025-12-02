@@ -1,0 +1,182 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+.product-packs-section {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 8rem 2rem;
+
+    .packs-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-top: 3rem;
+        border-top: 1px solid #e0e0e0;
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+
+        @include breakpoint-down(lg) {
+            gap: 3rem;
+        }
+    }
+
+    // Title at top
+    .packs-title {
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 3.5rem;
+        line-height: 1.1;
+        color: #212121;
+        margin: 0;
+
+        @include breakpoint-down(md) {
+            font-size: 2.5rem;
+        }
+
+        .brand-dagr {
+            font-weight: 500;
+        }
+
+        .text-light {
+            font-weight: 300;
+        }
+
+        .text-highlight {
+            font-weight: 300;
+            color: #72A4C2;
+        }
+    }
+
+    // Content wrapper: paragraph left, grid right
+    .packs-content-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 6rem;
+        align-items: flex-start;
+
+        @include breakpoint-down(lg) {
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+    }
+
+    // Left Column (now just paragraph)
+    .packs-left {
+        .packs-description {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            font-weight: 300;
+            color: #525252;
+            max-width: 450px;
+
+            .brand-dagr {
+                font-weight: 500;
+            }
+        }
+    }
+
+    // Right Column (grid + CTA)
+    .packs-right {
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+
+        .packs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 4rem;
+            row-gap: 0;
+
+            @include breakpoint-down(md) {
+                grid-template-columns: 1fr;
+            }
+
+            .pack-item {
+                border-top: 1px solid #e0e0e0;
+                border-bottom: 1px solid #e0e0e0;
+
+                .pack-header {
+                    width: 100%;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    padding: 2rem 0;
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    text-align: left;
+                    transition: color 0.2s ease;
+
+                    &:hover {
+                        color: #72A4C2;
+
+                        .pack-title {
+                            color: #72A4C2;
+                        }
+                    }
+
+                    .pack-title {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 1rem;
+                        font-weight: 600;
+                        color: #212121;
+                        text-transform: uppercase;
+                        letter-spacing: 0.05em;
+                        max-width: 80%;
+                        transition: color 0.2s ease;
+                    }
+
+                    .pack-icon {
+                        color: #212121;
+                        margin-top: -2px; // Align with text cap height
+                    }
+                }
+
+                .pack-content {
+                    max-height: 0;
+                    overflow: hidden;
+                    transition: max-height 0.4s ease-out, padding-bottom 0.4s ease;
+
+                    p {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 1rem;
+                        line-height: 1.6;
+                        color: #525252;
+                        padding-bottom: 2rem;
+                        max-width: 95%;
+                    }
+                }
+
+                &.open {
+                    .pack-content {
+                        max-height: 400px; // Enough for longest text
+                    }
+                }
+            }
+        }
+
+        .packs-cta {
+            display: flex;
+            justify-content: flex-end;
+
+            .explore-button {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.75rem;
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 1.125rem;
+                font-weight: 300;
+                color: #212121;
+                text-decoration: none;
+                padding: 1rem 2rem;
+                border: 1px solid #212121;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background-color: #212121;
+                    color: #ffffff;
+                }
+            }
+        }
+    }
+}

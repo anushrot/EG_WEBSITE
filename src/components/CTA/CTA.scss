@@ -1,0 +1,82 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+.cta-section {
+    background-color: #ffffff;
+    padding: 4rem 0 8rem; // Bottom padding for spacing
+
+    .cta-wrapper {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem; // Global page gutters
+
+        @include breakpoint-down(md) {
+            padding: 0 1rem;
+        }
+    }
+
+    .cta-content {
+        border-top: 1px solid #c6c6c6;
+        border-bottom: 1px solid #c6c6c6;
+        padding: 2rem 0; // Tight vertical spacing around buttons
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+
+        @include breakpoint-down(md) {
+            grid-template-columns: 1fr; // Stack on mobile
+        }
+    }
+
+    .cta-button {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 3rem 2rem;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        height: 200px; // Large height like Palantir
+        border: none; // Remove default button border
+        cursor: pointer; // Show pointer cursor
+        width: 100%; // Ensure button fills the grid cell
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-text {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            line-height: 1.1;
+        }
+
+        .cta-icon {
+            transition: transform 0.2s ease;
+        }
+
+        &:hover .cta-icon {
+            transform: translateX(5px);
+        }
+
+        &.light {
+            background-color: #e0e0e0; // Light gray
+            color: #212121;
+
+            &:hover {
+                background-color: #d6d6d6;
+            }
+        }
+
+        &.dark {
+            background-color: #72A4C2; // EG Blue
+            color: #ffffff;
+
+            &:hover {
+                background-color: #5a8da8; // Darker EG Blue
+            }
+        }
+    }
+}

@@ -1,0 +1,220 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+@use '../../styles/theme' as *;
+
+.risk-cityscape {
+    padding: 8rem 2rem;
+    background-color: #212121;
+    overflow: hidden;
+
+    .cityscape-container {
+        max-width: 1400px; // Matches header width
+        margin: 0 auto;
+        position: relative;
+        border-bottom: 1px solid #393939; // Border only spans container width
+        padding-bottom: 8rem; // Add padding to bottom for spacing
+
+        .section-title {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: #ffffff;
+            margin-bottom: 6rem;
+            text-align: left; // Left-aligned text
+            margin-left: auto; // Push title to the right
+            max-width: 50%; // Title takes up right half
+
+            @include breakpoint-down(md) {
+                max-width: 100%;
+                margin-left: 0;
+                font-size: 2rem;
+            }
+        }
+
+        .cityscape-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4rem;
+
+            .skyline {
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+                gap: 4rem;
+                position: relative;
+                width: 100%;
+                padding-bottom: 2rem; // Space for ground line
+
+                @include breakpoint-down(md) {
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                }
+
+                .building-group {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    cursor: pointer;
+                    position: relative;
+                    transition: all 0.3s ease;
+                    opacity: 0.5;
+
+                    .building-icon {
+                        width: 120px;
+                        height: 120px;
+                        fill: #c6c6c6;
+                        transition: all 0.3s ease;
+
+                        @include breakpoint-down(md) {
+                            width: 80px;
+                            height: 80px;
+                        }
+                    }
+
+                    .building-label {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 0.875rem;
+                        font-weight: 500;
+                        color: #c6c6c6;
+                        margin-top: 1rem;
+                        opacity: 0;
+                        transform: translateY(10px);
+                        transition: all 0.3s ease;
+                    }
+
+                    &:hover {
+                        opacity: 0.8;
+
+                        .building-label {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+
+                    &.active {
+                        opacity: 1;
+                        transform: scale(1.1);
+
+                        .building-icon {
+                            fill: #72A4C2; // EG Blue
+                        }
+
+                        .building-label {
+                            opacity: 1;
+                            transform: translateY(0);
+                            color: #ffffff;
+                        }
+
+                        .active-indicator {
+                            position: absolute;
+                            bottom: -2.5rem; // On the ground line
+                            width: 100%;
+                            height: 4px;
+                            background-color: #72A4C2;
+                            box-shadow: 0 0 10px rgba(114, 164, 194, 0.5);
+                        }
+                    }
+                }
+
+                .ground-line {
+                    display: none; // Hide the ground line
+                }
+            }
+
+            .detail-content-wrapper {
+                position: relative;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                transition: all 0.4s ease; // Smooth height transition
+
+                .detail-box {
+                    position: absolute;
+                    top: 0;
+                    opacity: 0;
+                    visibility: hidden;
+                    max-height: 0;
+                    transform: translateY(20px);
+                    transition: all 0.4s cubic-bezier(0.2, 0, 0.2, 1);
+                    max-width: 800px;
+                    text-align: left;
+
+                    &.visible {
+                        opacity: 1;
+                        visibility: visible;
+                        max-height: 2000px; // Large enough for content
+                        transform: translateY(0);
+                        position: relative; // Takes up space when visible
+                    }
+
+                    .connector-line {
+                        width: 2px;
+                        height: 60px;
+                        background-color: #72A4C2;
+                        margin: 0 auto 2rem auto;
+                    }
+
+                    .content-text {
+                        background-color: #161616;
+                        border: 1px solid #393939;
+                        padding: 2rem;
+                        border-radius: 4px;
+                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+                        position: relative;
+
+                        .close-button {
+                            position: absolute;
+                            top: 1rem;
+                            right: 1rem;
+                            background: none;
+                            border: none;
+                            color: #8D8D8D;
+                            font-size: 1.5rem;
+                            cursor: pointer;
+                            padding: 0.5rem;
+                            line-height: 1;
+                            transition: all 0.2s ease;
+                            width: 32px;
+                            height: 32px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            border-radius: 2px;
+
+                            &:hover {
+                                color: #ffffff;
+                                background-color: #393939;
+                            }
+
+                            &:active {
+                                transform: scale(0.95);
+                            }
+                        }
+
+                        h3 {
+                            font-family: 'IBM Plex Sans', sans-serif;
+                            font-size: 1.5rem;
+                            font-weight: 400;
+                            color: #ffffff;
+                            margin: 0 0 1rem 0;
+                            border-bottom: 1px solid #393939;
+                            padding-bottom: 1rem;
+                            padding-right: 3rem; // Space for close button
+                        }
+
+                        p {
+                            font-family: 'IBM Plex Sans', sans-serif;
+                            font-size: 1rem;
+                            font-weight: 300;
+                            line-height: 1.8;
+                            color: #c6c6c6;
+                            margin: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

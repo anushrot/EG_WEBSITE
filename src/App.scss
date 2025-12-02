@@ -1,0 +1,8 @@
+@use '@carbon/styles/scss/spacing';
+
+// Add top padding to content to account for fixed header
+.cds--content {
+    padding-top: 3rem;
+    padding-left: 0;
+    padding-right: 0;
+}

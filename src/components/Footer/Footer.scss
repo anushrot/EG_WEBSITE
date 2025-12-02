@@ -1,0 +1,183 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+@use '../../styles/theme' as *;
+
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+@use '../../styles/theme' as *;
+
+.eg-footer {
+    background-color: #ffffff; // White background
+    padding: 1rem 0 1rem; // Vertical padding only
+    color: #212121; // Dark text
+    font-family: 'IBM Plex Sans', sans-serif;
+    width: 100%;
+
+    // Dark mode variant for Solutions page
+    &.dark-mode {
+        background-color: #212121;
+        color: #ffffff;
+
+        .col-title {
+            color: #8D8D8D !important;
+        }
+
+        .nav-list li a {
+            color: #ffffff !important;
+
+            &:hover {
+                color: #72A4C2 !important;
+            }
+        }
+
+        .brand-content {
+            color: #ffffff !important;
+
+            .copyright-text {
+                color: #ffffff !important;
+            }
+
+            .cookie-policy {
+                color: #ffffff !important;
+
+                &:hover {
+                    color: #72A4C2 !important;
+                }
+            }
+
+            .social-buttons .social-btn {
+                background-color: transparent !important;
+                color: #ffffff !important;
+                border-color: #393939 !important;
+
+                &:hover {
+                    background-color: #393939 !important;
+                    border-color: #525252 !important;
+                }
+            }
+        }
+    }
+
+    .footer-wrapper {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem; // Global page gutters
+
+        @include breakpoint-down(md) {
+            padding: 0 1rem;
+        }
+    }
+
+    // Content Row
+    .footer-content-row {
+        margin-bottom: 0;
+
+        .footer-col {
+            margin-bottom: 2rem;
+
+            // Column Headers (PRODUCT, SOLUTIONS, COMPANY)
+            .col-title {
+                font-size: 0.5rem;
+                font-weight: 500; // Slightly lighter weight
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                margin-bottom: 0.25rem; // More space below header
+                color: #8D8D8D;
+            }
+
+            .nav-group {
+                margin-bottom: 3rem;
+            }
+
+            .nav-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    margin-bottom: 0.25rem; // More space between links
+
+                    a {
+                        color: #212121;
+                        text-decoration: none;
+                        font-weight: 400;
+                        font-size: 1rem; // Larger font size (16px)
+                        line-height: 1.5;
+                        transition: color 0.2s ease;
+
+                        &:hover {
+                            color: #72A4C2;
+                        }
+                    }
+                }
+            }
+
+            // Left Column (Brand & Socials)
+            &.brand-col {
+                .brand-content {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2rem; // More spacing
+                    font-size: 0.875rem; // Slightly larger
+                    color: #212121;
+
+                    .copyright-text {
+                        margin: 0;
+                        font-weight: 400;
+
+                        .brand-elam {
+                            font-weight: 500; // Medium
+                            letter-spacing: 0.1em;
+                        }
+
+                        .brand-global {
+                            font-weight: 300; // Light
+                            letter-spacing: 0.15em;
+                        }
+                    }
+
+                    .cookie-policy {
+                        color: #212121;
+                        text-decoration: none;
+                        transition: color 0.2s ease;
+
+                        &:hover {
+                            color: #72A4C2;
+                        }
+                    }
+
+                    .social-buttons {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.75rem;
+                        margin-top: 1rem;
+                        max-width: 200px;
+
+                        .social-btn {
+                            display: block;
+                            background-color: #ffffff; // White background
+                            color: #212121;
+                            text-decoration: none;
+                            padding: 0.75rem 1.5rem;
+                            border-radius: 0; // Rectangular (no rounded corners)
+                            border: 1px solid #e0e0e0; // Light border
+                            font-size: 0.75rem;
+                            font-weight: 500;
+                            text-transform: uppercase;
+                            text-align: center;
+                            letter-spacing: 0.05em;
+                            transition: all 0.2s ease;
+
+                            &:hover {
+                                background-color: #f4f4f4;
+                                border-color: #c6c6c6;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

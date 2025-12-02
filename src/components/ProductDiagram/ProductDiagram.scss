@@ -1,0 +1,283 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+@use '../../styles/theme' as *;
+
+.product-diagram {
+    background-color: #ffffff;
+    padding: 8rem 2rem;
+    overflow: hidden;
+
+    @include breakpoint-down(md) {
+        padding: 4rem 1rem;
+    }
+
+    .section-header {
+        max-width: 1400px;
+        margin: 0 auto 6rem auto;
+        padding-top: 3rem;
+        border-top: 1px solid #e0e0e0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: flex-start;
+
+        @include breakpoint-down(lg) {
+            gap: 4rem;
+        }
+
+        @include breakpoint-down(md) {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding-top: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .header-title-group {
+            h2 {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 3rem;
+                font-weight: 400;
+                line-height: 1.2;
+                color: #212121;
+                margin: 0;
+                max-width: 600px;
+
+                @include breakpoint-down(md) {
+                    font-size: 2rem;
+                }
+
+                .header-arrow {
+                    display: inline-block;
+                    vertical-align: middle;
+                    margin-left: 1rem;
+                    margin-bottom: 0.25rem; // Optical alignment
+                }
+            }
+        }
+
+        .header-subtitle {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 2rem; // Increased from 1.25rem
+            font-weight: 500;
+            line-height: 1.5;
+            color: #212121;
+            margin: 0;
+            max-width: 500px;
+        }
+    }
+
+    .diagram-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        align-items: flex-start; // Changed to flex-start for better alignment with accordion
+
+        @include breakpoint-down(lg) {
+            gap: 4rem;
+        }
+
+        @include breakpoint-down(md) {
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+    }
+
+    // Left Side: Hub & Spoke Graphic
+    .diagram-left {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-top: 2rem; // Align with top of accordion
+
+        .hub-spoke-graphic {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            padding: 2rem 0;
+
+            // SVG Container for connections
+            .connections-svg {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                pointer-events: none;
+
+                .connector-path {
+                    fill: none;
+                    stroke: #c6c6c6;
+                    stroke-width: 1.5;
+                    vector-effect: non-scaling-stroke;
+                }
+            }
+
+            .node-row {
+                display: flex;
+                justify-content: space-between;
+                position: relative;
+                z-index: 2;
+
+                &.top {
+                    padding: 0 1rem;
+                }
+
+                &.bottom {
+                    justify-content: space-around;
+                    padding: 0 4rem;
+                }
+
+                .node-item {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.75rem;
+                    position: relative;
+                    width: 100px;
+
+                    .node-icon {
+                        width: 64px;
+                        height: 64px;
+                        background-color: #ffffff; // White background to cover lines
+                        border: 1px solid #e0e0e0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #212121;
+                        transition: all 0.3s ease;
+                        z-index: 2;
+
+                        &:hover {
+                            border-color: #72A4C2;
+                            color: #72A4C2;
+                            transform: translateY(-2px);
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                        }
+                    }
+
+                    .node-label {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 0.875rem;
+                        font-weight: 500;
+                        color: #212121;
+                        text-transform: uppercase;
+                        letter-spacing: 0.05em;
+                        background-color: #ffffff; // Background to cover lines if needed
+                        padding: 0 0.25rem;
+                    }
+                }
+            }
+
+            .hub-center {
+                display: flex;
+                justify-content: center;
+                position: relative;
+                z-index: 2;
+                margin: 1rem 0;
+
+                .hub-box {
+                    background-color: #212121;
+                    padding: 1rem 2.5rem;
+                    border-radius: 4px;
+                    color: #ffffff;
+                    position: relative;
+                    z-index: 2;
+
+                    .hub-text {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 1.25rem;
+                        font-weight: 600;
+                        letter-spacing: 0.05em;
+                    }
+                }
+            }
+        }
+    }
+
+    // Right Side: Content
+    .diagram-right {
+        .diagram-header {
+            margin-bottom: 4rem;
+
+            h2 {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 2.5rem;
+                font-weight: 400;
+                line-height: 1.2;
+                color: #212121;
+                margin-bottom: 1.5rem;
+
+                @include breakpoint-down(md) {
+                    font-size: 2rem;
+                }
+            }
+
+            .diagram-subheader {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 1.25rem;
+                font-weight: 300;
+                line-height: 1.6;
+                color: #212121;
+            }
+        }
+
+        .feature-accordion {
+            border-top: 1px solid #c6c6c6;
+
+            .accordion-item {
+                border-bottom: 1px solid #c6c6c6;
+
+                .accordion-header {
+                    width: 100%;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 1.5rem 0;
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    text-align: left;
+                    transition: color 0.2s ease;
+
+                    &:hover {
+                        color: #72A4C2;
+                    }
+
+                    .accordion-title {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 1.125rem;
+                        font-weight: 600;
+                        color: inherit;
+                    }
+                }
+
+                .accordion-content {
+                    max-height: 0;
+                    overflow: hidden;
+                    transition: max-height 0.3s ease-out, padding 0.3s ease;
+
+                    p {
+                        font-family: 'IBM Plex Sans', sans-serif;
+                        font-size: 1rem;
+                        line-height: 1.6;
+                        color: #525252;
+                        padding-bottom: 1.5rem;
+                        max-width: 90%;
+                    }
+                }
+
+                &.open {
+                    .accordion-content {
+                        max-height: 300px; // Increased for longer content
+                    }
+                }
+            }
+        }
+    }
+}

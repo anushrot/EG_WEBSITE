@@ -1,0 +1,201 @@
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1E1E1E;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    overflow-y: auto;
+
+    &.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .search-overlay-content {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 6rem 2rem 4rem 2rem;
+        position: relative;
+
+        @include breakpoint-down(md) {
+            padding: 4rem 2rem 2rem 2rem;
+        }
+    }
+
+    .search-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 4rem;
+
+        .close-search-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: #72A4C2;
+            }
+        }
+    }
+
+    .search-form {
+        flex: 1;
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        .search-icon-input {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            fill: #ffffff;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.5rem 0 1.5rem 3rem;
+            background: none;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 300;
+            color: #ffffff;
+            transition: border-color 0.2s ease;
+
+            &::placeholder {
+                color: #8D8D8D;
+            }
+
+            &:focus {
+                outline: none;
+                border-bottom-color: #72A4C2;
+            }
+
+            @include breakpoint-down(md) {
+                font-size: 1.5rem;
+            }
+        }
+    }
+
+    .search-results-container {
+        .results-title {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: #8D8D8D;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .results-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .result-item {
+            display: block;
+            text-decoration: none;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.08);
+                border-color: rgba(255, 255, 255, 0.2);
+                transform: translateY(-2px);
+            }
+
+            .result-category {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 0.75rem;
+                font-weight: 500;
+                letter-spacing: 0.05em;
+                color: #72A4C2;
+                text-transform: uppercase;
+                margin-bottom: 0.5rem;
+            }
+
+            .result-title {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 1.25rem;
+                font-weight: 400;
+                color: #ffffff;
+                margin: 0 0 0.5rem 0;
+            }
+
+            .result-description {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 0.875rem;
+                font-weight: 300;
+                color: #B0B0B0;
+                margin: 0;
+                line-height: 1.5;
+            }
+        }
+
+        .no-results {
+            p {
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 1.25rem;
+                font-weight: 300;
+                color: #B0B0B0;
+            }
+        }
+    }
+
+    .popular-searches {
+        .popular-searches-title {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: #8D8D8D;
+            margin-bottom: 2rem;
+        }
+
+        .popular-searches-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+
+            .popular-search-item {
+                display: inline-block;
+                padding: 0.75rem 1.5rem;
+                background-color: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 2px;
+                font-family: 'IBM Plex Sans', sans-serif;
+                font-size: 0.875rem;
+                font-weight: 400;
+                color: #ffffff;
+                text-decoration: none;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.1);
+                    border-color: #72A4C2;
+                    color: #72A4C2;
+                }
+            }
+        }
+    }
+}
